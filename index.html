@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>3D видео клиенттері</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b4450">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Клиенттер">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(golos-text-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(golos-text-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(golos-text-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(golos-text-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1e);--ink:light-dark(#12262c,#e9f1f2);--mut:light-dark(#52666d,#9db1b7);--line:light-dark(#d3dbdd,#2b4148);--band:#0b4450;--soft:light-dark(#e6f0f1,#15303a);--teal:light-dark(#0b5a69,#6fd0e0);--hot:#c8461a;--red:light-dark(#a92d12,#ff9b80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:500}
+input:not([type=checkbox]),textarea,select{width:100%;min-height:48px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);padding:10px 12px}
+textarea{min-height:88px;resize:vertical}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.hot{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}.link{border:0;background:none;padding:8px 0;color:var(--teal)}.del{color:var(--red)}
+.band{background:var(--band);color:#fff}.in{max-width:860px;margin:auto;padding:20px max(16px,4vw)}
+h1{font-size:34px;line-height:1.05;margin:0 0 12px;font-weight:700}h2{font-size:20px;line-height:1.25;margin:32px 0 12px}h2:first-child{margin-top:4px}p{margin:0 0 12px}
+label{display:block;font-weight:500;margin-bottom:12px}label input,label textarea,label select{margin-top:4px;font-weight:400}
+.hero{display:grid;grid-template-columns:1fr minmax(0,1.1fr);gap:20px;align-items:center}.hero svg{width:100%;display:block}
+.hero p{color:#cfe3e6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips button{padding:8px 14px}.chips button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.big button{min-height:52px;font-size:17px;flex:1 1 auto;text-align:start}
+.row{display:grid;width:100%;grid-template-columns:1fr auto;gap:2px 12px;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0;font-weight:400}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line)}.item .row{border:0}.link.del{color:var(--red)}
+.row b{font-size:18px;overflow-wrap:anywhere}.row span{color:var(--mut);font-size:14px}.row .r{text-align:end}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top button{background:none;border:0;color:#fff;padding:8px 0}.top span{font-size:14px;color:#cfe3e6}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}.tabs button{padding:8px 2px;font-size:14px;border:0;background:none;color:#cfe3e6;border-radius:8px 8px 0 0}.tabs button[aria-current=true]{background:var(--bg);color:var(--ink);font-weight:600}
+.who h1{font-size:28px;margin:4px 0;overflow-wrap:anywhere}.band.who .in{padding-bottom:0}
+.bar{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin-bottom:20px}.bar button{min-height:32px;padding:0;border:0;background:none;border-radius:2px}.bar button::after{content:"";display:block;height:8px;border-radius:2px;background:var(--line)}.bar .ok::after{background:var(--teal)}.bar [aria-current=true]::after{background:var(--hot);height:14px}
+.ask{font-size:28px;line-height:1.2;font-weight:700;margin:4px 0 16px}.mut{color:var(--mut);font-size:15px}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.ck{display:flex;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid var(--line);margin:0;font-weight:400;cursor:pointer}.ck input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--teal)}
+dl{margin:0}dl button{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;font-weight:400}dl span{display:block;color:var(--mut);font-size:14px}dl strong{font-weight:500;overflow-wrap:anywhere}
+.sum{background:var(--band);color:#fff;border-radius:12px;padding:20px;margin:20px 0}.sum output{display:block;font-size:clamp(24px,7vw,36px);line-height:1.15;font-weight:700}.sum span{color:#cfe3e6}
+.warn{color:var(--red);font-weight:600}.say b{display:block}.say p{margin-bottom:14px}
+.empty{padding:32px 0;max-width:44ch}
+#toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;visibility:hidden}#toast.on{visibility:visible}
+dialog{width:min(520px,calc(100vw - 32px));border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding:20px}dialog::backdrop{background:#0009}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.hero svg{max-height:210px}.two.s{grid-template-columns:1fr}.ask{font-size:25px}}
+</style></head><body>
+<main id="app"><div class="band"><div class="in"><h1>3D видео клиенттері</h1><p>Жүктеліп жатыр…</p></div></div></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script src="store.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// [бөлім, сұрақ, нұсқалар, бірнеше жауап бола ма, кеңес]
+const Q=[
+['Объект','Қандай объект?',['Кафе / дүкен','Жеке үй','Пәтер','Кеңсе','Басқа']],
+['Объект','Ауданы қанша, неше қабат?',null,0,'Алдымен ауданын жазыңыз. Мысалы: 80 м², 1 қабат'],
+['Объект','Қай жерде орналасқан?'],
+['Объект','Қазір қай кезеңде?',['Тек жоспар','Құрылыс жүріп жатыр','Дайын, жөндеу керек']],
+['Жоба','Өлшемдері бар план бар ма?',['DWG','PDF','Қағазда','Жоқ'],1,'Жоқ болса: өлшем алу бөлек ақылы қызмет, немесе клиент өзі өлшеп береді.'],
+['Жоба','Инженерлік жобаның қайсысы дайын?',['Су, канализация (ВК)','Жылу, вентиляция (ОВ)','Электр (ЭО/ЭОМ)','Ешқайсысы'],1,'Жоқ болса: инженерияны жобалаушы маман жасайды, ақысы бөлек.'],
+['Жоба','Дайын 3D модель немесе дизайн-проект бар ма?',['3D модель','Дизайн-проект','Жоқ'],1],
+['Видео','Қай бөлімдерді көрсетеміз?',['Су','Канализация','Электр','Вентиляция','Кондиционер','Фасад','Интерьер'],1],
+['Видео','Видео не үшін керек?',['Instagram, жарнама','Сатылым','Құрылысшыларға түсіндіру','Инвесторға көрсету'],1],
+['Видео','Ұзақтығы қандай?',['15–20 сек','30 сек','45–60 сек','60–90 сек']],
+['Видео','Форматы қандай?',['Тік 9:16','Көлденең 16:9','Екеуі де']],
+['Видео','Жазулар қай тілде?',['Қазақша','Орысша','Екеуі де']],
+['Видео','Фасадтың материалы мен түсі қандай?'],
+['Видео','Ұнаған видео үлгісі бар ма? Логотип, фирмалық түс керек пе?'],
+['Видео','Қосымша не керек?',['Қысқа роликтер','3D суреттер','3D исходник','Диктор дауысы'],1],
+['Мерзім және бюджет','Видео қай күнге дайын болуы керек?'],
+['Мерзім және бюджет','Қандай бюджет жоспарладыңыз?'],
+['Мерзім және бюджет','Шешімді кім қабылдайды, жұмысты кім растайды?']];
+const MAT=['Өлшемдері бар план (DWG немесе PDF)','Қабырға мен төбе биіктігі, есік-терезе өлшемдері','Су, канализация сызбасы (ВК)','Жылу, вентиляция сызбасы (ОВ)','Электр сызбасы (ЭО/ЭОМ)','Фасад сызбасы, материалы, түсі','Объектінің фото және видеосы','Дизайн-проект, жиһаз бен жабдық тізімі','Дайын 3D модель (бар болса)','Логотип, фирмалық түстер'];
+const TERM=['Жұмыс 50% алдын ала төлемнен кейін басталады','Бағаға 2 рет түзету кіреді, артығы ақылы','3D модельді клиент рендерге дейін жазбаша растайды','Жоба өзгерсе, ол түзету емес, жаңа жұмыс','Сызбадағы қателерге жобалаушы жауапты','Су белгісіз финал файл толық төлемнен кейін беріледі','3D исходник бағаға кірмейді, бөлек келісіледі','Видеоны портфолиоға салуға рұқсат'];
+const ST=['Жаңа','Материал күтеміз','Жұмыста','Дайын','Бас тартты'];
+const SC=[['full','Толық видео'],['mid','30 сек, фасад + 2–3 бөлім'],['mini','15–20 сек, 1 бөлім'],['prem','Премиум, шағын ғимарат']];
+const TAB=[['q','Сұрақтар'],['s','Жауаптар'],['d','Келісім'],['p','Есеп']];
+const SAY=[['«Қымбат екен»','«Көлемін азайтсақ болады: мысалы, 3 бөлімнің орнына 1 бөлім көрсетеміз». Бағаны көлемін өзгертпей түсірмеңіз.'],['«Бірден бағасын айтыңызшы»','«Шағын ғимараттың толық видеосы 450 000 ₸-ден басталады. Нақтысын жобаңызды көрген соң айтамын».'],['«Жобам жоқ, өзің ойлап таба сал»','«Құбыр мен электрді жобалаушы есептеуі керек. Жобасыз тек шартты схема көрсете аламын, ол құрылысқа жарамайды».'],['«Ойланып көрейін»','«Жақсы. Есебін бүгін жазбаша жіберемін. Қай күні хабарласайын?»']];
+const OFFER=`Екі нұсқа бар:
+
+1. Стандарт, 550 000 ₸: 1 минутқа дейінгі толық видео, барлық инженерия мен фасад, 2 рет түзету.
+2. Премиум, 1 000 000 ₸: 60–90 секундтық видео, оған қоса интерьер, Instagram-ға 4 қысқа ролик, 10 3D сурет, екі тілде, 3 рет түзету.
+
+Қайсысы сізге ыңғайлы?`;
+let delId=null,col=null,ready=false,fail='',list=new Map(),cur=null,tab='q',qi=0,filter='',find='',timer=0;
+const dirty=new Set(),busy=new Set();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const day=s=>s?String(s).split('-').reverse().join('.'):'';
+const money=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₸';
+const C=()=>list.get(cur);
+const has=(c,i,o)=>!!c.a?.[i]?.o?.includes(o);
+const ans=(c,i)=>{const a=c.a?.[i];return a?[(a.o||[]).join(', '),(a.t||'').trim()].filter(Boolean).join('. '):''};
+const cnt=c=>Q.filter((_,i)=>ans(c,i)).length;
+const toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('on'),2600)};
+const mark=t=>{const x=$('#save');if(x)x.textContent=t};
+function touch(){dirty.add(cur);C().updated=Date.now();mark('Сақталуда…');clearTimeout(timer);timer=setTimeout(flush,600)}
+async function flush(){
+  clearTimeout(timer);
+  for(const id of [...dirty]){
+    if(busy.has(id)||!list.has(id))continue;
+    if(!col){mark('Сақталмады');continue}
+    busy.add(id);dirty.delete(id);
+    try{await col.doc(id).set(JSON.parse(JSON.stringify(list.get(id))));busy.delete(id);if(dirty.has(id))timer=setTimeout(flush,100);else if(id===cur)mark('Сақталды')}
+    catch(x){busy.delete(id);dirty.add(id);mark('Сақталмады');toast('Сақталмады. Телефонда бос орын бар ма, тексеріңіз.');timer=setTimeout(flush,5000)}
+  }
+}
+const art=`<svg viewBox="0 0 420 230" role="img" aria-label="Ғимараттың құбырлары көрінетін 3D сызбасы"><path d="M20 176 210 222 400 160 212 126z" fill="#08343d"/><path d="M40 84 212 44V126L40 166z" fill="#1c6372"/><path d="M212 44 380 74V156L212 126z" fill="#17596a"/><path d="M40 166 212 126 380 156 206 204z" fill="#2b7685"/>
+<g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M362 80V148L232 124 104 154" stroke="#f0813c"/><path d="M350 124 226 101 84 134V108" stroke="#5aa5ff"/><path d="M226 91 100 120V98M226 91 262 98V128" stroke="#ff6a55"/><path d="M70 90 212 57 330 78M140 74V100M280 69V92" stroke="#ffc94d" stroke-width="4"/></g>
+<g fill="none" stroke="#c9f5ff" stroke-width="2.5" stroke-linejoin="round"><path d="M40 84 212 44 380 74 206 116zM40 84V166L206 204V116M206 204 380 156V74"/><path d="M62 172V122L92 129V179M112 153V134L186 151V170zM228 178V139L286 124V163zM302 158V120L358 105V143z"/></g></svg>`;
+function home(){
+  cur=null;const all=[...list.values()].sort((a,b)=>(b.updated||0)-(a.updated||0));
+  app.innerHTML=`<div class="band"><div class="in hero"><div><h1>3D видео клиенттері</h1><p>${!ready?(fail?e(fail):'Жүктеліп жатыр…'):all.length?`Барлығы ${all.length} клиент, ${all.filter(c=>c.status==='Жұмыста').length} жұмыста`:'Клиентті тіркеп, сұрақтарды ретімен қойыңыз.'}</p><button class="hot" data-do="new" ${col&&ready?'':'disabled'}>Клиент қосу</button></div>${art}</div></div>
+  <div class="in">${!ready?'':!all.length?`<div class="empty"><h2>Әзірге клиент жоқ</h2><p>«Клиент қосу» түймесін басып, атын жазыңыз. Содан кейін 18 сұрақ бір-бірлеп шығады, жауаптар өзі сақталады.</p></div>`:`<label>Іздеу<input id="find" type="search" value="${e(find)}" placeholder="Аты немесе телефоны"></label><div class="chips"><button data-f="" aria-pressed="${!filter}">Бәрі</button>${ST.map(s=>`<button data-f="${s}" aria-pressed="${filter===s}">${s}</button>`).join('')}</div><div id="rows"></div>`}${ready?`<h2>Көшірме</h2><p class="mut">Клиенттер тек осы телефонда сақталады. Аптасына бір рет көшірмесін «Файлдарға» немесе WhatsApp-қа сақтап қойыңыз.</p><div class="chips">${all.length?'<button data-do="bsave">Көшірме сақтау</button>':''}<button data-do="bload">Көшірмеден қайтару</button></div>`:''}</div>`;
+  rows();
+}
+function rows(){
+  const el=$('#rows');if(!el)return;const f=find.trim().toLowerCase();
+  const r=[...list].filter(([,c])=>(!filter||c.status===filter)&&(!f||(c.name+' '+c.phone).toLowerCase().includes(f))).sort((a,b)=>(b[1].updated||0)-(a[1].updated||0));
+  el.innerHTML=r.map(([id,c])=>`<div class="item"><button class="row" data-open="${e(id)}"><b>${e(c.name)}</b><span class="r">${e(c.status)}</span><span>${e([ans(c,0),c.phone].filter(Boolean).join(', ')||day(c.date))}</span><span class="r">${cnt(c)} / 18 жауап</span></button><button class="link del" data-del="${e(id)}" aria-label="${e(c.name)}: өшіру">Өшіру</button></div>`).join('')||'<p class="mut">Ештеңе табылмады.</p>';
+}
+function open(id,t='q'){cur=id;tab=t;const c=C();const n=Q.findIndex((_,i)=>!ans(c,i));if(t==='q')qi=n<0?0:n;client();scrollTo(0,0)}
+function client(){
+  const c=C();if(!c)return home();
+  app.innerHTML=`<div class="band who"><div class="in"><div class="top"><button data-do="home">← Клиенттер</button><span id="save" role="status">${dirty.has(cur)?'Сақталуда…':'Сақталды'}</span></div><h1>${e(c.name)}</h1><div class="tabs">${TAB.map(([k,n])=>`<button data-tab="${k}" aria-current="${tab===k}">${n}</button>`).join('')}</div></div></div><div class="in" id="v"></div>`;
+  ({q:vQ,s:vS,d:vD,p:vP})[tab]();
+}
+function vQ(){
+  const c=C(),q=Q[qi],a=c.a?.[qi]||{};
+  $('#v').innerHTML=`<div class="bar">${Q.map((_,i)=>`<button data-q="${i}" class="${ans(c,i)?'ok':''}" aria-current="${i===qi}" aria-label="${i+1}-сұрақ"></button>`).join('')}</div>
+  <div class="mut">${q[0]}, ${qi+1}-сұрақ / 18</div><div class="ask">${q[1]}</div>
+  ${q[2]?`<div class="chips big">${q[2].map(o=>`<button data-o="${e(o)}" aria-pressed="${!!a.o?.includes(o)}">${o}</button>`).join('')}</div>`:''}
+  <label>${q[2]?'Ескертпе':'Жауабы'}<textarea id="ans">${e(a.t)}</textarea></label>${q[4]?`<p class="mut">${q[4]}</p>`:''}
+  <div class="nav"><button data-q="${qi-1}" ${qi?'':'disabled'}>Артқа</button><button class="hot" ${qi<17?`data-q="${qi+1}"`:'data-tab="s"'}>${qi<17?'Келесі':'Жауаптарды көру'}</button></div>`;
+}
+function vS(){
+  const c=C();
+  $('#v').innerHTML=`<div class="two s"><label>Аты<input data-k="name" id="k-name" value="${e(c.name)}"></label><label>Телефоны<input data-k="phone" id="k-phone" type="tel" value="${e(c.phone)}"></label><label>Кездесу күні<input data-k="date" id="k-date" type="date" value="${e(c.date)}"></label><label>Күйі<select data-k="status" id="k-status">${ST.map(s=>`<option ${s===c.status?'selected':''}>${s}</option>`).join('')}</select></label></div>
+  <h2>Жауаптар: ${cnt(c)} / 18</h2><dl>${Q.map((q,i)=>`<button data-q="${i}"><span>${i+1}. ${q[1]}</span><strong>${e(ans(c,i))||'<i class="mut">Жауап жоқ</i>'}</strong></button>`).join('')}</dl>
+  <div class="chips"><button class="hot" data-do="copy">Қорытындыны көшіру</button><button class="del" data-do="del">Клиентті өшіру</button></div>`;
+}
+const ck=(k,arr,c)=>arr.map((t,i)=>`<label class="ck"><input type="checkbox" id="${k}${i}" data-c="${k}" data-i="${i}" ${c[k]?.[i]?'checked':''}>${t}</label>`).join('');
+function vD(){
+  const c=C(),f=(k,l,t='text')=>`<label>${l}<input data-k="${k}" id="k-${k}" type="${t}" value="${e(c[k])}" ${t==='text'?'inputmode="numeric"':''}></label>`;
+  $('#v').innerHTML=`<h2>Клиент жіберген материалдар</h2>${ck('mat',MAT,c)}<div style="margin-top:16px">${f('matDate','Материалдар қай күнге дейін келеді?','date')}</div><button data-do="ask">Жетпейтін материалдарды сұрау хабарламасы</button>
+  <h2>Клиентке түсіндірілген шарттар</h2>${ck('term',TERM,c)}<h2>Кездесу қорытындысы</h2><div class="two s">${f('agreed','Келісілген баға, ₸')}${f('prepaid','Алдын ала төлем, ₸')}${f('due','Дайын болатын күн','date')}${f('next','Келесі байланыс күні','date')}</div><label>Ескертпе<textarea data-k="note" id="k-note">${e(c.note)}</textarea></label>`;
+}
+const num=s=>{const m=String(s??'').replace(/(\d)[\s\u00a0](?=\d{3}(?!\d))/g,'$1').match(/\d+(?:[.,]\d+)?/);return m?parseFloat(m[0].replace(',','.')):0};
+function P(c){return Object.assign({sc:'full',area:num(c.a?.[1]?.t)||'',int:has(c,7,'Интерьер'),urg:false,src:has(c,14,'3D исходник'),mod:has(c,6,'3D модель'),fix:0},c.p)}
+function calc(p){
+  const a=num(p.area);let b=p.sc==='mini'?[120,180]:p.sc==='mid'?[250,400]:p.sc==='prem'?[1000,1000]:!a?null:a<=100?[450,550]:a<=250?[550,800]:a<=500?[800,1200]:null;
+  if(!b)return null;const i=p.int&&p.sc!=='prem',n=num(p.fix);
+  const lo=(b[0]+(i?100:0))*(1+(p.urg?.3:0)+(p.src?.3:0)-(p.mod?.2:0))+15*n,hi=(b[1]+(i?150:0))*(1+(p.urg?.5:0)+(p.src?.5:0)-(p.mod?.15:0))+30*n;
+  return [lo,hi].map(x=>Math.round(x/5)*5000);
+}
+function vP(){
+  const c=C(),p=P(c),t=(k,l)=>`<label class="ck"><input type="checkbox" id="p-${k}" data-p="${k}" ${p[k]?'checked':''}>${l}</label>`;
+  $('#v').innerHTML=`<p class="warn">Тек өзіңізге. Клиентке көрсетпеңіз.</p><div class="two s"><label>Видео көлемі<select id="p-sc" data-p="sc">${SC.map(([k,n])=>`<option value="${k}" ${p.sc===k?'selected':''}>${n}</option>`).join('')}</select></label><label>Ауданы, м²<input id="p-area" data-p="area" inputmode="decimal" value="${e(p.area)}"></label></div>
+  ${t('int','Интерьер: +100 000–150 000 ₸')}${t('urg','Шұғыл заказ: +30–50%')}${t('src','3D исходник беру: +30–50%')}${t('mod','Дайын 3D модель бар: −15–20%')}
+  <label style="margin-top:12px">Артық түзету саны (біреуі 15 000–30 000 ₸)<input id="p-fix" data-p="fix" inputmode="numeric" value="${e(p.fix)}"></label>
+  <div class="sum"><span>Сұрайтын баға</span><output id="out"></output><span id="half"></span></div><div class="chips"><button data-do="offer">Екі нұсқалы ұсынысты көшіру</button></div><p class="mut">Ұсыныста шағын ғимаратқа 550 000 ₸ және 1 000 000 ₸ жазылған. Бағалар шамамен алынған, өз жұмыс уақытыңызға қарай түзетіңіз.</p>
+  <h2>Клиент осылай десе</h2><div class="say">${SAY.map(([a,b])=>`<b>${a}</b><p>${b}</p>`).join('')}</div>`;out();
+}
+function out(){const r=calc(P(C()));$('#out').textContent=!r?(num(P(C()).area)>500?'Жобаны көріп, бөлек есептеңіз':'Ауданын жазыңыз'):r[0]===r[1]?money(r[0]):money(r[0])+' – '+money(r[1]);$('#half').textContent=r?`Алдын ала төлем 50%: ${money(r[0]/2)}${r[0]===r[1]?'':'-ден'}`:''}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Көшірілді. WhatsApp-қа қойыңыз.')}catch{dlg.innerHTML=`<h2>Мәтінді көшіріп алыңыз</h2><textarea id="cp" rows="10" readonly>${e(t)}</textarea><button data-do="close">Жабу</button>`;dlg.showModal();$('#cp').select()}}
+const sum=c=>[c.name+(c.phone?', '+c.phone:''),'',...Q.map((q,i)=>ans(c,i)&&`${i+1}. ${q[1]}\n${ans(c,i)}`).filter(Boolean),c.agreed&&'Келісілген баға: '+(num(c.agreed)?money(num(c.agreed)):c.agreed),c.prepaid&&'Алдын ала төлем: '+(num(c.prepaid)?money(num(c.prepaid)):c.prepaid),c.due&&'Дайын болатын күн: '+day(c.due)].filter(x=>x!==undefined&&x!==false).join('\n');
+const act={
+  async bsave(){await flush();try{if(await backup.save())toast('Көшірме дайын')}catch{toast('Көшірме сақталмады')}},
+  bload(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const n=await backup.load(i.files[0]);home();toast(n?n+' клиент қайтарылды':'Жаңа клиент табылмады')}catch{toast('Бұл файл көшірме емес')}};i.click()},
+  home(){flush();home();scrollTo(0,0)},close(){dlg.close()},
+  new(){dlg.innerHTML=`<form id="add"><h2>Жаңа клиент</h2><label>Аты<input id="n-name" required maxlength="80" autocomplete="off"></label><label>Телефоны<input id="n-phone" type="tel" maxlength="40" autocomplete="off"></label><div class="nav"><button type="button" data-do="close">Болдырмау</button><button class="hot">Сұрақтарға өту</button></div></form>`;dlg.showModal();$('#n-name').focus()},
+  copy(){copy(sum(C()))},offer(){copy(OFFER)},
+  ask(){const m=MAT.filter((_,i)=>!C().mat?.[i]);copy(m.length?'Сәлеметсіз бе! 3D видеоны бастау үшін мына материалдар керек:\n'+m.map((x,i)=>`${i+1}. ${x}`).join('\n')+(C().matDate?`\n\n${day(C().matDate)} дейін жіберсеңіз, мерзімге үлгереміз.`:'')+'\n\nБұлардың бәрі болмаса, барын жіберіңіз.':'Сәлеметсіз бе! Барлық материал келді, рақмет.')},
+  del(id=cur){delId=id;dlg.innerHTML=`<h2>${e(list.get(id).name)} өшірілсін бе?</h2><p>Барлық жауаптары жойылады, қайтару мүмкін емес.</p><div class="nav"><button data-do="close">Қалсын</button><button class="hot" data-do="delok">Иә, өшіру</button></div>`;dlg.showModal()},
+  async delok(){const id=delId;dlg.close();if(busy.has(id))return toast('Сақталып жатыр, қайта басыңыз.');dirty.delete(id);busy.add(id);try{await col.doc(id).delete();list.delete(id);home();toast('Өшірілді')}catch{toast('Өшірілмеді. Қайта көріңіз.')}busy.delete(id)}
+};
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.do)act[d.do]();
+  else if(d.del)act.del(d.del);
+  else if(d.open)open(d.open);
+  else if(d.f!==undefined){filter=d.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filter));rows()}
+  else if(d.tab){tab=d.tab;client();scrollTo(0,0)}
+  else if(d.q!==undefined){qi=+d.q;if(tab!=='q'){tab='q';client()}else vQ();scrollTo(0,0)}
+  else if(d.o){const c=C(),a=((c.a??={})[qi]??={}),on=a.o?.includes(d.o),none=x=>x==='Жоқ'||x==='Ешқайсысы';
+    a.o=on?a.o.filter(x=>x!==d.o):Q[qi][3]&&!none(d.o)?[...(a.o||[]).filter(x=>!none(x)),d.o]:[d.o];
+    document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',a.o.includes(x.dataset.o)));touch()}
+});
+document.addEventListener('submit',ev=>{ev.preventDefault();if(ev.target.id!=='add')return;const name=$('#n-name').value.trim();if(!name)return;
+  const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);list.set(id,{name,phone:$('#n-phone').value.trim(),date:today(),status:ST[0],created:Date.now(),updated:Date.now(),a:{}});dlg.close();open(id);touch()});
+document.addEventListener('input',ev=>{
+  const t=ev.target,d=t.dataset,c=C();if(t.id==='find'){find=t.value;return rows()}if(!c)return;
+  if(t.id==='ans')((c.a??={})[qi]??={}).t=t.value;
+  else if(d.k){if(d.k==='name'&&!t.value.trim())return;c[d.k]=t.value;if(d.k==='name')$('.who h1').textContent=t.value}
+  else if(d.c)(c[d.c]??={})[d.i]=t.checked;
+  else if(d.p){(c.p??={})[d.p]=t.type==='checkbox'?t.checked:t.value;out()}
+  else return;touch()});
+document.addEventListener('visibilitychange',()=>document.hidden&&flush());
+let back=null;
+const restore=()=>{if(!back||!ready)return;const b=back;back=null;for(const [id,c] of b.d||[]){list.set(id,c);dirty.add(id)}if(b.d?.length)flush();if(b.cur&&list.has(b.cur)){cur=b.cur;tab=b.tab;qi=b.qi;client()}else home()};
+window.claude?.hot?.snapshot(()=>({cur,tab,qi,d:[...new Set([...dirty,...busy])].filter(i=>list.has(i)).map(i=>[i,list.get(i)])}));
+const start=d=>{if(d&&(d.cur||d.d?.length)){back=d;restore()}};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+const slow=setTimeout(()=>{if(!ready){fail='Деректер ашылмай жатыр. Қосымшаны жауып, қайта ашыңыз.';home()}},10000);
+home();
+(async()=>{
+  try{
+    const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);const id=user&&await user.id();
+    if(!db||!id)throw 0;
+    col=db.collection('data/users/'+id);
+    col.onSnapshot(s=>{
+      if(s.metadata?.fromCache&&!s.docs.length)return;
+      clearTimeout(slow);const seen=new Set();
+      for(const x of s.docs){seen.add(x.id);if(!dirty.has(x.id)&&!busy.has(x.id)&&x.id!==cur)list.set(x.id,structuredClone(x.data()))}
+      if(!s.metadata?.fromCache)for(const k of [...list.keys()])if(!seen.has(k)&&!dirty.has(k)&&!busy.has(k)&&k!==cur)list.delete(k);
+      const first=!ready;ready=true;if(first&&back)restore();else if(!cur){if(first||!$('#rows')||!list.size)home();else rows()}
+    },()=>{fail='Деректер ашылмады. Бетті қайта ашыңыз.';if(!ready)home();else toast(fail)});
+  }catch{clearTimeout(slow);fail='Бұл браузерде сақтау істемейді. Safari-ді қалыпты режимде ашыңыз.';home()}
+})();
+}
+</script></body></html>
